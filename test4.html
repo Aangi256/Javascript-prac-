@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    function calcFactorial(){
+        let firstnumber = document.getElementById('firstnumber').value
+        const num1 = parseInt(firstnumber);
+
+        if(isNaN(num1) || num1 < 0 || !Number.isInteger(num1)){
+            alert("Please enter a valid non-negative integer.");
+            return;
+        }
+
+        let factorial = 1;
+        for(let i = 1; i <= num1; i++){
+            factorial *= i;
+        }
+ 
+        alert(`The factorial of ${num1} is ${factorial}`)
+    }
+</script>
+<body>
+     <label for="First Number">First Number:</label>
+    <input type="text" placeholder="First Number" id="firstnumber">
+    <button onclick="calcFactorial()">Calculate</button>
+</body>
+</html>

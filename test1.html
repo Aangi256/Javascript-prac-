@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <script>
+    function addNumber(){
+        const firstNumber = document.getElementById('firstnumber').value;
+        const secondNumber = document.getElementById('secondnumber').value;
+
+        const num1 = parseInt(firstNumber) || 0;
+        const num2 = parseInt(secondNumber) || 0;
+
+        const sum = num1 + num2;
+        alert("Sum = "+ sum);
+    }
+  </script>
+  <body>
+    <label for="First Number">First Name:</label>
+    <input
+      type="number"
+      placeholder="Enter the first number:"
+      id="firstnumber"
+    />
+    <br><br>
+    <label for="Second Number">Second Name:</label>
+    <input
+      type="number"
+      placeholder="Enter the second number:"
+      id="secondnumber"
+    />
+    <br><br>
+    <label for="Button">Addition:</label>
+    <button type="button" onclick="addNumber()">Add</button>
+    <br><br>
+  </body>
+</html>

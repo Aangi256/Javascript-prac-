@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<script>
+    let resultData = "";
+
+    function calculateMinMax(){
+        const num = document.getElementById('numberInput').value
+        const numbers = num
+        .split(',')
+        .map(item => item.trim())
+        .map(Number)
+        .filter(item=>!isNaN(item));
+
+
+    if(numbers.length === 0){
+        alert("Please enter valid number");
+        return;
+    }
+
+    const minNumber = Math.min(...numbers);
+    const maxNumber = Math.max(...numbers);
+
+
+    resultData = "Original Input: "+ num +"\n" + "Smallest Number: "+ minNumber + "\n" + "Max Number: "+ maxNumber;
+
+    alert(resultData);
+}
+</script>
+<body>
+    <label for="numberInput">Enter number:</label>
+    <input type="text" placeholder="Enter number with ',' for multiple numbers" id="numberInput">
+    <button onclick="calculateMinMax()">Calculate</button>
+</body>
+</html>

@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <script>
+    function compare(){
+        const firstNumber = document.getElementById('firstnumber').value;
+        
+        const secondNumber = document.getElementById('secondnumber').value;
+        
+    
+        const num1 = parseInt(firstNumber) || 0;
+        const num2 = parseInt(secondNumber) || 0;
+ 
+
+        let sum;
+
+        if (num1 > num2) {
+            sum = "First Number (" + num1 + ") is greater than Second Number (" + num2 + ").";
+        } else if (num2 > num1) {
+            sum = "Second Number (" + num2 + ") is greater than First Number (" + num1 + ").";
+        } else {
+            sum = "Both numbers (" + num1 + " and " + num2 + ") are equal.";
+        }
+        alert(sum);
+    }
+  </script>
+  <body>
+    <label for="First Number">First Name:</label>
+    <input
+      type="number"
+      placeholder="Enter the first number:"
+      id="firstnumber"
+    />
+    <br><br>
+    <label for="Second Number">Second Name:</label>
+    <input
+      type="number"
+      placeholder="Enter the second number:"
+      id="secondnumber"
+    />
+    <br><br>
+    <label for="Button">Compare:</label>
+    <button type="button" onclick="compare()">Compare</button>
+    <br><br>
+  </body>
+</html>
