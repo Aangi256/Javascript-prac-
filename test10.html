@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<script>
+function trianglePattern(){
+    const n = parseInt(document.getElementById('number').value);
+    let patternData = "";
+
+    for(let i = 1; i <= n; i++){
+        patternData = "";
+
+        for(let j = 1; j <= n - i; j++){
+            patternData += " ";
+        }
+        for(let s = 1; s <= (2 * i - 1); s++){
+            patternData += "*";
+        }
+
+        console.log(patternData);
+    }
+
+    for(let i = n - 1; i >= 1; i--){
+        patternData = "";
+
+        for(let j = 1; j <= n - i; j++){
+            patternData += " ";
+        }
+        for(let s = 1; s <= (2 * i - 1); s++){
+            patternData += "*";
+        }
+
+        console.log(patternData);
+    }
+}
+</script>
+
+<body>
+    <label for="number">Enter your number:</label>
+    <input type="number" placeholder="Enter number" id="number">
+    <button onclick="trianglePattern()">Make</button>
+</body>
+</html>
