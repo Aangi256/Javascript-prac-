@@ -5,6 +5,67 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Document</title>
+  <style>
+  * {
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #f2f5f9;
+  }
+
+  form {
+    background-color: #ffffff;
+    padding: 30px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  }
+
+  label {
+    font-weight: 600;
+    color: #333;
+  }
+
+  input[type="text"],
+  input[type="email"],
+  select,
+  input[type="file"] {
+    width: 100%;
+    padding: 8px 10px;
+    margin: 8px 0 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+
+  input[type="radio"] {
+    margin-right: 6px;
+  }
+
+  button {
+    width: 100%;
+    padding: 10px;
+    background-color: #007bff;
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: bold;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+
 </head>
 
 <body>
@@ -44,28 +105,41 @@
       const detail = document.getElementById('details')
       
       const input = document.querySelector('input[type="file"]')
+      const fileInput = document.getElementById('fileupload')
       const file = input.files[0]; 
       const formData1 = new FormData(details);
       const data = Object.fromEntries(formData1.entries()); 
-      console.log(data);
-      
-console.log(formData1);
+
+      if(!file){
+        alert("Please select an image file");
+        return;
+      }
+
+      const allowedTypes = ["image/jpeg", "image/png", "image/jpg", "image/gif"];
+      if (!allowedTypes.includes(file.type)) {
+        alert("Only image files (jpg, jpeg, png, gif) are allowed");
+        details.reset();
+        return;
+      }
 
       const response = await fetch("http://localhost:5000/api/users/add",{
         method:"POST",    
         body: formData1,
       })
-            const result = await response.json();
+
+      const result = await response.json();
 
       if (response.ok) {
         alert("Form submitted successfully");
         console.log(result);
+        details.reset();
       } else {
-        alert("Submission failed");
+        alert(result.message);
       }
     } catch (error) {
       console.error(error);
-      alert("Submission failed");
+      alert(result.message);
+      details.reset()
     }
   }
   </script>
